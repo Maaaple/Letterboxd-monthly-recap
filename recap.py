@@ -24,6 +24,7 @@ for user in USERNAMES:
         )
   entries_by_user[user] = "\n".join(recent) if recent else "No movies logged."
 
+today_str = datetime.now(timezone.utc).strftime("%B %Y")
 raw_log = "\n\n".join(f"**{u}**:\n{log}" for u, log in entries_by_user.items())
 client = genai.Client(api_key=GEMINI_API_KEY)
 resp = client.models.generate_content(
