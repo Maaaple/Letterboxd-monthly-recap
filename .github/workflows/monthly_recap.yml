@@ -1,0 +1,28 @@
+name: Monthly Letterboxd Recap
+
+on:
+  schedule:
+    # Runs at 14:00 UTC (8 AM CST / 9 AM CDT) on the 1st of every month
+    - cron: '0 14 1 * *'
+  workflow_dispatch: # Lets you click "Run workflow" manually to test it right away
+
+jobs:
+  send-recap:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install feedparser requests google-genai
+
+      - name: Run recap script
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: python recap.py
