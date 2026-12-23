@@ -12,7 +12,7 @@ cutoff = datetime.now(timezone.utc) - timedelta(days=30)
 entries_by_user = {}
 
 for user in USERNAMES:
-  feed = feedparser.parse(f"https://letterboxd.com/{user}/rss/")
+  feed = feedparser.parse(f"https://letterboxd.com/Maaaple/rss/")
   recent = []
   for entry in feed.entries:
     if hasattr(entry, "published_parsed") and entry.published_parsed:
