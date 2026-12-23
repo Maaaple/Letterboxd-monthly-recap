@@ -4,7 +4,7 @@ import feedparser
 from google import genai
 import requests
 
-USERNAMES = ["your_letterboxd_user", "hannah_letterboxd_user"]
+USERNAMES = ["Maaaple", "hanxelizabeth"]
 GEMINI_API_KEY = os.environ["GEMINI_API_KEY"]
 DISCORD_WEBHOOK_URL = os.environ["DISCORD_WEBHOOK_URL"]
 
@@ -12,7 +12,7 @@ cutoff = datetime.now(timezone.utc) - timedelta(days=30)
 entries_by_user = {}
 
 for user in USERNAMES:
-  feed = feedparser.parse(f"https://letterboxd.com/Maaaple/rss/")
+  feed = feedparser.parse(f"https://letterboxd.com/{user}/rss/")
   recent = []
   for entry in feed.entries:
     if hasattr(entry, "published_parsed") and entry.published_parsed:
