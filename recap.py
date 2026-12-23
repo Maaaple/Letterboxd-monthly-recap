@@ -27,7 +27,7 @@ for user in USERNAMES:
 raw_log = "\n\n".join(f"**{u}**:\n{log}" for u, log in entries_by_user.items())
 client = genai.Client(api_key=GEMINI_API_KEY)
 resp = client.models.generate_content(
-    model="gemini-2.5-flash",
+    model="gemini-3.5-flash-lite",
     contents=(
         "Write a fun, punchy monthly Letterboxd recap for our Discord server."
         " Include total watches per person, highest/lowest rated, any shared"
