@@ -29,10 +29,15 @@ client = genai.Client(api_key=GEMINI_API_KEY)
 resp = client.models.generate_content(
     model="gemini-3.5-flash-lite",
     contents=(
-        "Write a fun, punchy monthly Letterboxd recap for our Discord server."
-        " Include total watches per person, highest/lowest rated, any shared"
-        " movies, and a playful superlative. Keep it under 1,900"
-        f" characters.\n\n{raw_log}"
+        f"Today is {today_str}. Write a fun, punchy monthly Letterboxd recap "
+        "for our Discord server. Include:\n"
+        "- Total watches per person\n"
+        "- Highest and lowest rated films\n"
+        "- A 'Best Quotes / Review Highlights' section pulling short, funny, "
+        "or memorable direct quotes from our actual reviews\n"
+        "- One playful superlative\n"
+        "Keep it under 1,900 characters so it fits in one Discord message.\n\n"
+        f"{raw_log}"
     ),
 )
 
